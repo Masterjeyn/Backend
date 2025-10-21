@@ -1,0 +1,257 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API de Mantenimiento Preventivo",
+    "version": "1.0.0",
+    "description": "Documentación de la API para gestión de mantenimiento preventivo de equipos informáticos."
+  },
+  "paths": {
+    "/api/equipos": {
+      "get": {
+        "summary": "Listar todos los equipos",
+        "responses": {
+          "200": {
+            "description": "Lista de equipos",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "nombre": "PC Oficina 01",
+                    "marca": "HP"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Registrar nuevo equipo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "nombre": "PC Oficina 01",
+                "marca": "HP",
+                "modelo": "EliteBook 840",
+                "numero_serie": "SN123456789",
+                "ubicacion": "Oficina Principal",
+                "fecha_alta": "2025-09-01"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Equipo creado"
+          }
+        }
+      }
+    },
+    "/api/equipos/{id}": {
+      "put": {
+        "summary": "Actualizar equipo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "ubicacion": "Oficina Secundaria"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Equipo actualizado"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar equipo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Equipo eliminado"
+          }
+        }
+      }
+    },
+    "/api/mantenimientos": {
+      "get": {
+        "summary": "Listar mantenimientos programados",
+        "responses": {
+          "200": {
+            "description": "Lista de mantenimientos",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "tipo": "Limpieza interna",
+                    "estado": "Pendiente"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear nuevo mantenimiento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "equipo_id": "abc123",
+                "tipo": "Limpieza interna",
+                "frecuencia": "Trimestral",
+                "proxima_fecha": "2025-12-01",
+                "estado": "Pendiente"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Mantenimiento creado"
+          }
+        }
+      }
+    },
+    "/api/historial": {
+      "get": {
+        "summary": "Ver historial de mantenimientos",
+        "responses": {
+          "200": {
+            "description": "Lista de historial",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "fecha": "2025-09-10",
+                    "tecnico": "Carlos Pérez"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Registrar mantenimiento realizado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "equipo_id": "abc123",
+                "fecha": "2025-09-10",
+                "tareas_realizadas": "Limpieza de ventiladores",
+                "tecnico": "Carlos Pérez",
+                "observaciones": "Equipo en buen estado"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Historial registrado"
+          }
+        }
+      }
+    },
+    "/api/usuarios": {
+      "get": {
+        "summary": "Listar usuarios",
+        "responses": {
+          "200": {
+            "description": "Lista de usuarios",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "nombre": "Carlos Pérez",
+                    "rol": "Técnico"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear usuario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "nombre": "Carlos Pérez",
+                "correo": "carlos@empresa.com",
+                "rol": "Técnico",
+                "password": "secreto123"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuario creado"
+          }
+        }
+      }
+    },
+    "/api/login": {
+      "post": {
+        "summary": "Iniciar sesión",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "correo": "carlos@empresa.com",
+                "password": "secreto123"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inicio de sesión exitoso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "token": "jwt_token"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credenciales inválidas"
+          }
+        }
+      }
+    }
+  }
+}
